@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./Yummyimgs/logo.png" type="image/x-icon">
+    <!-- Primary Meta Tags -->
+<title>Yummy</title>
+<meta name="title" content="Yummy.com" />
+<meta name="description" content="This website showcases various meals and recipes." />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://yummy.com/" />
+<meta property="og:title" content="Yummy.com" />
+<meta property="og:description" content="This website showcases various meals and recipes." />
+<meta property="og:image" content="https://metatags.io/images/meta-tags.png" />
+
+<!-- X (Twitter) -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content="https://yummy.com/" />
+<meta property="twitter:title" content="Yummy.com" />
+<meta property="twitter:description" content="This website showcases various meals and recipes." />
+<meta property="twitter:image" content="https://metatags.io/images/meta-tags.png" />
+
+<!-- Meta Tags Generated with https://metatags.io -->
+
+    <!-- ! fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- ! css links -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="menu-bar position-fixed top-0 start-0 min-vh-100 d-flex">
+      <div
+        class="innermenu p-3 top-0 start-0 min-vh-100 bg-black flex-column justify-content-between"
+      >
+        <div>
+          <ul class="list-unstyled">
+            <li class="search text-white">Search</li>
+            <li class="categories text-white">Categories</li>
+            <li class="area text-white">Area</li>
+            <li class="ingrdiants text-white">Ingredients</li>
+            <li class="contactLink text-white">Contact Us</li>
+          </ul>
+        </div>
+        <footer>
+          <div>
+            <i class="text-white fa-brands fa-facebook"></i>
+            <i class="text-white fa-brands fa-twitter"></i>
+            <i class="text-white fa-solid fa-globe"></i>
+          </div>
+          <p class="text-white">Copyright Â© 2019 All Rights Reserved.</p>
+        </footer>
+      </div>
+
+      <div
+        class=" bg-white d-flex flex-column justify-content-between align-items-center py-3"
+      >
+        <div class="yummy-logo">
+          <img class="w-100" src="./Yummyimgs/logo.png" alt="" />
+        </div>
+        <div class="clickmenu">
+          <!-- <i class="fa-solid fa-xmark"></i> -->
+          <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <i class="fa-solid fa-globe pb-1"></i>
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </div>
+    </div>
+
+    <section class="min-vh-100 bg-black py-4">
+      <!-- <div class="container">
+        <div class="row home">
+         
+        </div>
+      </div> -->
+
+      <div class="container">
+        <div class="d-flex justify-content-center mb-5 searchContainer d-none">
+          <form class="d-flex gap-4 w-100">
+            <div class="w-100">
+              <!-- <label for="exampleFormControlInput1" class="form-label"
+                >Search By Name
+              </label> -->
+              <input
+                type="search"
+                class="form-control text-white"
+                id="exampleFormControlInput1"
+                placeholder="Search By Name"
+              />
+            </div>
+
+            <div class="w-100">
+              <!-- <label for="exampleFormControlInput1" class="form-label"
+                >Search By First Letter
+              </label> -->
+              <input
+                type="search"
+                class="form-control text-white"
+                id="exampleFormControlInput2"
+                placeholder="Search By First Letter"
+              />
+            </div>
+          </form>
+        </div>
+
+        <div class="contact d-none">
+          <div class="container py-5">
+            <div class="row justify-content-center">
+              <div class="col-md-8 col-lg-6">
+                <form class="d-flex flex-column align-items-center" novalidate>
+                  <div class="row g-3 w-100">
+                    <div class="col-md-6">
+                      <input
+                        type="text"
+                        class="form-control text-white"
+                        id="userName"
+                        placeholder="Enter Your Name"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Name must be at least 3 characters
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <input
+                        type="email"
+                        class="form-control text-white"
+                        id="userEmail"
+                        placeholder="Enter Your Email"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Enter a valid email
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 w-100 mt-3">
+                    <div class="col-md-6">
+                      <input
+                        type="tel"
+                        class="form-control text-white"
+                        id="userPhone"
+                        placeholder="Enter Your Phone"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Enter a valid phone number
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <input
+                        type="number"
+                        class="form-control text-white"
+                        id="userAge"
+                        placeholder="Enter Your Age"
+                        min="1"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Age must be between 10 and 80
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 w-100 mt-3">
+                    <div class="col-md-6">
+                      <input
+                        type="password"
+                        class="form-control text-white"
+                        id="userPassword"
+                        placeholder="Enter Your Password"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Password must be 8+ chars with letters & numbers
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <input
+                        type="password"
+                        class="form-control text-white"
+                        id="userRepassword"
+                        placeholder="Repassword"
+                        required
+                      />
+                      <div class="invalid-feedback text-danger">
+                        Passwords do not match
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="submitBtn"
+                    class="btn btn-outline-danger mt-4 px-5"
+                    disabled
+                  >
+                    Submit
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row maincontainer g-2">
+          <!-- <div class="col-md-3">
+            <div class="inner">
+              <div class="mealimg">
+                <img
+                  class="w-100"
+                  src="./Yummyimgs/utqnjv1763598650.jpeg"
+                  alt=""
+                />
+                <div class="mealname">
+                  <p>Kabse</p>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+body {
+  font-family: "Ubuntu", sans-serif;
+}
+.yummy-logo {
+  width: 50px;
+}
+.menu-bar {
+  width: 250px;
+  z-index: 9;
+}
+.innermenu {
+  transform: translateX(-100%);
+  display: none;
+  transition: all 0.4s ease;
+  /* z-index: 9; */
+}
+.innermenu.active {
+  transform: translateX(0);
+  display: flex;
+}
+
+ul li , #submitBtn{
+  cursor: pointer;
+}
+.area-card, .ingrediant-card{
+   cursor: pointer;
+}
+.btn-bg{
+    background-color: #cff4fc;;
+}
+/* .mealimg{
+    position: relative;
+}
+.mealimg::after{
+    content: "";
+    width: 100%;
+    height: 0;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background-color: #ffffffd0;
+    transition: height 1s;
+}
+.mealimg:hover::after{
+    height: 100%;
+}
+.mealname{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    opacity: 0;
+    z-index: -1;
+    transition: all 1s;
+    
+}
+
+.mealimg:hover .mealname{
+    opacity: 1;
+    z-index: 1;
+} */
+/* 
+.mealimg {
+    position: relative;
+    overflow: hidden; 
+    cursor: pointer;
+}
+
+.mealimg::after {
+    content: "";
+    position: absolute;
+    inset: 0; 
+    background-color: rgba(255, 255, 255, 0.85);
+    transform: translateY(100%); 
+    transition: transform 0.6s ease; 
+    z-index: 2;
+}
+
+.mealimg:hover::after {
+    transform: translateY(0);
+}
+
+.mealname {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 3; 
+    transition: opacity 0.4s ease 0.2s; 
+}
+
+.mealimg:hover .mealname {
+    opacity: 1;
+} */
+.mealimg {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mealimg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.767);
+  transform: translateY(101%);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.mealimg:hover::after {
+  transform: translateY(0);
+}
+
+.mealname {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 300px);
+  color: #222;
+
+  text-align: center;
+  /* white-space: nowrap; */
+  z-index: 3;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.mealname .mname {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.mealname .description , .ingrediant-card {
+     display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mealimg:hover .mealname {
+  transform: translate(-50%, -50%);
+}
+
+.form-control {
+  background-color: transparent;
+}
+
+.form-control:focus {
+  background-color: transparent;
+}
+.form-control::placeholder {
+  color: #6c757d;
+}
+
+/* .categoryDescription{
+      display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  font-size: x-small;
+} */
+
+.is-valid {
+  border-color: #28a745 !important;
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+}
+
+#submitBtn {
+  transition: all 0.4s ease;
+}
+
+#submitBtn:not(:disabled):hover {
+  background-color: #dc3545 !important;
+  color: white !important;
+  transform: scale(1.05);
+}
