@@ -30,4 +30,3 @@ Built from scratch with **Vanilla JavaScript** (no frameworks), featuring smooth
 - SweetAlert2 for success message
 - Font Awesome icons
 
-## Project Structure
