@@ -6,6 +6,7 @@ var maincontainer = document.querySelector(".maincontainer");
 var searchContainer = document.querySelector(".searchContainer");
 var clickmenu = document.querySelector(".clickmenu");
 var innermenu = document.querySelector(".innermenu");
+var miniMenu = document.querySelector(".mini-menu");
 var icon = document.querySelector(".clickmenu i");
 var searchpage = document.querySelector("ul .search");
 var searchByName = document.querySelector("#exampleFormControlInput1");
@@ -16,36 +17,45 @@ var ingrdiants = document.querySelector(".ingrdiants");
 // var contactLink = document.querySelector(".contactLink");
 // var contactSection = document.querySelector(".contac");
 
-const contactLink = document.querySelector(".contactLink");   
-const contactSection = document.querySelector(".contact");      
+const contactLink = document.querySelector(".contactLink");
+const contactSection = document.querySelector(".contact");
 
 
-clickmenu.addEventListener("click", function (e) {
-  innermenu.classList.toggle("active");
+clickmenu.addEventListener("click", function () {
+  innermenu.classList.toggle("open");
+  miniMenu.classList.toggle("open");
 
-  if (icon.classList.contains("fa-bars")) {
+ 
+  if (innermenu.classList.contains("open")) {
     icon.classList.replace("fa-bars", "fa-xmark");
-    anime({
-      targets: '.innermenu ul li',
-      translateY: [50, 0],
-      opacity: [0, 1],
-      duration: 800,
-      delay: anime.stagger(100),
-      easing: 'easeOutExpo'
-    });
+
+
+    gsap.fromTo(".innermenu ul li", 
+      {
+        y: 100,
+        opacity: 0
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: "power3.out",
+        stagger: 0.1,           
+        delay: 0.2
+      }
+    );
+
+    gsap.fromTo(".innermenu footer", 
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", delay: 0.6 }
+    );
+
   } else {
     icon.classList.replace("fa-xmark", "fa-bars");
-
-    anime({
-      targets: '.innermenu ul li',
-      translateY: 50,
-      opacity: 0,
-      duration: 400,
-      delay: anime.stagger(50, {from: 'last'}), 
-      easing: 'easeInExpo'
-    });
   }
 });
+
+
 
 // !  Variables
 let allMealsApi = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
@@ -121,7 +131,7 @@ let ingrdiantapi = "https://www.themealdb.com/api/json/v1/1/filter.php";
 //   let nextresponsedata = await nextresponse.json();
 //   let nextresponsedataMeals = nextresponsedata.meals;
 //   console.log(nextresponsedataMeals);
-   
+
 //   for (let [index, nextresponsedataMeal] of nextresponsedataMeals.entries()) {
 //     console.log(index);
 //     console.log(nextresponsedataMeal);
@@ -145,18 +155,18 @@ let ingrdiantapi = "https://www.themealdb.com/api/json/v1/1/filter.php";
 //     maincontainer.innerHTML += nextresponsedataMealcard;
 //   }
 
-
-
-  
 // });
 
-// ! Search 
+// ! Search
 searchpage.addEventListener("click", function () {
-  maincontainer.innerHTML = "";                   
+  maincontainer.innerHTML = "";
   contactSection.classList.add("d-none");
   searchContainer.classList.remove("d-none");
   innermenu.classList.remove("active");
   icon.classList.replace("fa-xmark", "fa-bars");
+
+  innermenu.classList.remove("open")
+  miniMenu.classList.remove("open")
 });
 
 // ! Search by Name
@@ -164,11 +174,13 @@ searchByName.addEventListener("input", async function () {
   let term = searchByName.value.trim();
 
   if (term === "") {
-     maincontainer.innerHTML=""
+    maincontainer.innerHTML = "";
     return;
   }
 
-  await getAllMeals(`https://www.themealdb.com/api/json/v1/1/search.php?s=${term}`);
+  await getAllMeals(
+    `https://www.themealdb.com/api/json/v1/1/search.php?s=${term}`
+  );
   // searchContainer.classList.add("d-none")
 });
 
@@ -177,19 +189,19 @@ searchByFirstLetter.addEventListener("input", async function () {
   let letter = searchByFirstLetter.value.trim();
 
   if (letter === "") {
-    maincontainer.innerHTML=""
+    maincontainer.innerHTML = "";
     return;
   }
-
 
   if (letter.length > 1) {
     letter = letter[0].toUpperCase();
     searchByFirstLetter.value = letter;
   }
 
-  await getAllMeals(`https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`);
+  await getAllMeals(
+    `https://www.themealdb.com/api/json/v1/1/search.php?f=${letter}`
+  );
   // searchContainer.classList.add("d-none")
-
 });
 
 //! Home Page  (getAllMeals function)
@@ -213,7 +225,7 @@ async function getAllMeals(api) {
                   alt=""
                 />
                 <div class="mealname">
-                  <p>${meal.strMeal}</p>
+                  <p class="fs-3">${meal.strMeal}</p>
                 </div>
               </div>
             </div>
@@ -284,7 +296,7 @@ async function getAllMeals(api) {
       </div>`;
 
       maincontainer.innerHTML = detailsHTML;
-      searchContainer.classList.add("d-none")
+      searchContainer.classList.add("d-none");
     });
   }
 }
@@ -296,7 +308,8 @@ categories.addEventListener("click", async function () {
   maincontainer.innerHTML = " ";
   contactSection.classList.add("d-none");
   searchContainer.classList.add("d-none");
-  innermenu.classList.remove("active");
+  innermenu.classList.remove("open")
+  miniMenu.classList.remove("open")
   icon.classList.replace("fa-xmark", "fa-bars");
 
   let responseCategories = await fetch(
@@ -341,7 +354,8 @@ area.addEventListener("click", async function () {
   maincontainer.innerHTML = "";
   contactSection.classList.add("d-none");
   searchContainer.classList.add("d-none");
-  innermenu.classList.remove("active");
+    innermenu.classList.remove("open")
+  miniMenu.classList.remove("open")
   icon.classList.replace("fa-xmark", "fa-bars");
 
   let arearesponse = await fetch(
@@ -383,7 +397,8 @@ ingrdiants.addEventListener("click", async function () {
   maincontainer.innerHTML = "";
   searchContainer.classList.add("d-none");
   contactSection.classList.add("d-none");
-  innermenu.classList.remove("active");
+  innermenu.classList.remove("open")
+  miniMenu.classList.remove("open")
   icon.classList.replace("fa-xmark", "fa-bars");
 
   let ingrdiantsApi = await fetch(
@@ -427,16 +442,14 @@ ingrdiants.addEventListener("click", async function () {
 
 // ! Contact Us
 
-
 contactLink.addEventListener("click", function () {
   maincontainer.innerHTML = "";
   searchContainer.classList.add("d-none");
   contactSection.classList.remove("d-none");
-
-  innermenu.classList.remove("active");
+  innermenu.classList.remove("open")
+  miniMenu.classList.remove("open")
   icon.classList.replace("fa-xmark", "fa-bars");
 });
-
 
 const userName = document.getElementById("userName");
 const userEmail = document.getElementById("userEmail");
@@ -445,7 +458,6 @@ const userAge = document.getElementById("userAge");
 const userPassword = document.getElementById("userPassword");
 const userRepassword = document.getElementById("userRepassword");
 const submitBtn = document.getElementById("submitBtn");
-
 
 const nameRegex = /^[A-Za-z\s]{3,30}$/;
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
@@ -459,17 +471,24 @@ function validateAll() {
   const isPhoneValid = phoneRegex.test(userPhone.value.trim());
   const isAgeValid = ageRegex.test(userAge.value);
   const isPasswordValid = passwordRegex.test(userPassword.value);
-  const isRepasswordValid = userPassword.value === userRepassword.value && userRepassword.value !== "";
+  const isRepasswordValid =
+    userPassword.value === userRepassword.value && userRepassword.value !== "";
 
- 
   toggleValidation(userName, isNameValid);
   toggleValidation(userEmail, isEmailValid);
   toggleValidation(userPhone, isPhoneValid);
   toggleValidation(userAge, isAgeValid);
   toggleValidation(userPassword, isPasswordValid);
   toggleValidation(userRepassword, isRepasswordValid);
-  
-  if (isNameValid && isEmailValid && isPhoneValid && isAgeValid && isPasswordValid && isRepasswordValid) {
+
+  if (
+    isNameValid &&
+    isEmailValid &&
+    isPhoneValid &&
+    isAgeValid &&
+    isPasswordValid &&
+    isRepasswordValid
+  ) {
     submitBtn.disabled = false;
     submitBtn.classList.remove("btn-outline-danger");
     submitBtn.classList.add("btn-danger");
@@ -495,23 +514,21 @@ function toggleValidation(input, isValid) {
   }
 }
 
-
-[userName, userEmail, userPhone, userAge, userPassword, userRepassword].forEach(input => {
-  input.addEventListener("input", validateAll);
-});
-
+[userName, userEmail, userPhone, userAge, userPassword, userRepassword].forEach(
+  (input) => {
+    input.addEventListener("input", validateAll);
+  }
+);
 
 submitBtn.addEventListener("click", function () {
   if (!submitBtn.disabled) {
     Swal.fire({
-  position: "top-end",
-  icon: "success",
-  title: "Data was sent successfully",
-  showConfirmButton: false,
-  timer: 1500
-});
- 
-
+      position: "top-end",
+      icon: "success",
+      title: "Data was sent successfully",
+      showConfirmButton: false,
+      timer: 1500,
+    });
   }
 });
 ////////////////////////////////////////
